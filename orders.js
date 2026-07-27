@@ -1,4 +1,5 @@
-const BASE_URL = "http://localhost:8000/api/v1";
+// const BASE_URL = "http://localhost:8000/api/v1";
+const BASE_URL = "https://food-delivery-backend-exq5.onrender.com/api/v1";
 
 const token = localStorage.getItem("accessToken");
 const ordersDiv = document.getElementById("orders");
