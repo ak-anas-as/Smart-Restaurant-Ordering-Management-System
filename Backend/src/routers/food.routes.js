@@ -1,21 +1,23 @@
-import { Router } from "express"
-import { addFood, deletFood, getAllFoods, getFoodById, updateFood } from "../controllers/food.controller.js";
-import { verifyjwt } from "../middlewares/auth.middalware.js";
-
+import { Router } from "express";
+import { getAllFoods, getFoodById } from "../controllers/food.controller.js";
+import {
+  createFood,
+  editFood,
+  toggleFood,
+  removeFood
+} from "../controllers/adminFood.controller.js";
+import { verifyAccount } from "../middlewares/accountAuth.middleware.js";
 
 const router = Router();
 
-router.route("/add").post(verifyjwt, addFood);
+// Sabke liye khula (customer ka menu)
+router.get("/", getAllFoods);
+router.get("/:id", getFoodById);
 
-router.route("/").get(getAllFoods);
-
-router.route("/:id").get(getFoodById);
-
-router.route("/:id").put(verifyjwt, updateFood);
-
-router.route("/:id").delete(verifyjwt, deletFood);
-
-
-
+// Sirf admin
+router.post("/", verifyAccount("admin"), createFood);
+router.put("/:id", verifyAccount("admin"), editFood);
+router.patch("/:id/availability", verifyAccount("admin"), toggleFood);
+router.delete("/:id", verifyAccount("admin"), removeFood);
 
 export default router;

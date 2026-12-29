@@ -1,6 +1,8 @@
 import dotenv from "dotenv"
+import http from "http"
 import connectDB from "./db/index.js";
 import { app } from "./app.js"
+import { initSocket } from "./socket.js"
 
 
 dotenv.config({
@@ -10,7 +12,10 @@ dotenv.config({
 connectDB()
 
 .then(()=>{
-    app.listen(process.env.PORT, ()=> {
+    const server = http.createServer(app)
+    initSocket(server)
+
+    server.listen(process.env.PORT, ()=> {
         console.log(`SURVER IS START:${process.env.PORT}`);
         
     })
